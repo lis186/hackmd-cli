@@ -3,6 +3,15 @@ import type { User, Team, Note, NoteHistory } from '../../src/types/api.js';
 
 const API_BASE_URL = 'https://api.hackmd.io/v1';
 
+// Helper: check authorization header
+function requireAuth(request: Request) {
+  const authHeader = request.headers.get('Authorization');
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  return null;
+}
+
 // Mock data based on actual API responses
 export const mockUser: User = {
   id: 'c4b1f0f8-7a8c-4c5d-8a1e-123456789abc',
@@ -149,19 +158,15 @@ export const mockTeamNotes: Note[] = [
 export const handlers = [
   // GET /me
   http.get(`${API_BASE_URL}/me`, ({ request }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     return HttpResponse.json(mockUser);
   }),
 
   // GET /history
   http.get(`${API_BASE_URL}/history`, ({ request }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const url = new URL(request.url);
     const limit = url.searchParams.get('limit');
     if (limit) {
@@ -172,19 +177,15 @@ export const handlers = [
 
   // GET /notes
   http.get(`${API_BASE_URL}/notes`, ({ request }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     return HttpResponse.json(mockNotes);
   }),
 
   // POST /notes
   http.post(`${API_BASE_URL}/notes`, async ({ request }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const contentType = request.headers.get('Content-Type');
     let newNote: Note;
 
@@ -218,10 +219,8 @@ export const handlers = [
 
   // GET /notes/:noteId
   http.get(`${API_BASE_URL}/notes/:noteId`, ({ request, params }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const { noteId } = params;
     if (noteId === mockNote.id || noteId === 'note-abc123') {
       return HttpResponse.json(mockNoteWithContent);
@@ -231,10 +230,8 @@ export const handlers = [
 
   // PATCH /notes/:noteId
   http.patch(`${API_BASE_URL}/notes/:noteId`, async ({ request, params }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const { noteId } = params;
     if (noteId !== mockNote.id && noteId !== 'note-abc123') {
       return HttpResponse.json({ error: 'Note not found' }, { status: 404 });
@@ -250,10 +247,8 @@ export const handlers = [
 
   // DELETE /notes/:noteId
   http.delete(`${API_BASE_URL}/notes/:noteId`, ({ request, params }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const { noteId } = params;
     if (noteId !== mockNote.id && noteId !== 'note-abc123') {
       return HttpResponse.json({ error: 'Note not found' }, { status: 404 });
@@ -263,19 +258,15 @@ export const handlers = [
 
   // GET /teams
   http.get(`${API_BASE_URL}/teams`, ({ request }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     return HttpResponse.json(mockTeams);
   }),
 
   // GET /teams/:teamPath/notes
   http.get(`${API_BASE_URL}/teams/:teamPath/notes`, ({ request, params }) => {
-    const authHeader = request.headers.get('Authorization');
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const authError = requireAuth(request);
+    if (authError) return authError;
     const { teamPath } = params;
     if (teamPath !== 'my-team') {
       return HttpResponse.json({ error: 'Team not found' }, { status: 404 });
@@ -287,10 +278,8 @@ export const handlers = [
   http.post(
     `${API_BASE_URL}/teams/:teamPath/notes`,
     async ({ request, params }) => {
-      const authHeader = request.headers.get('Authorization');
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-      }
+      const authError = requireAuth(request);
+      if (authError) return authError;
       const { teamPath } = params;
       if (teamPath !== 'my-team') {
         return HttpResponse.json({ error: 'Team not found' }, { status: 404 });
@@ -327,10 +316,8 @@ export const handlers = [
   http.get(
     `${API_BASE_URL}/teams/:teamPath/notes/:noteId`,
     ({ request, params }) => {
-      const authHeader = request.headers.get('Authorization');
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-      }
+      const authError = requireAuth(request);
+      if (authError) return authError;
       const { teamPath, noteId } = params;
       if (teamPath !== 'my-team') {
         return HttpResponse.json({ error: 'Team not found' }, { status: 404 });
@@ -349,10 +336,8 @@ export const handlers = [
   http.patch(
     `${API_BASE_URL}/teams/:teamPath/notes/:noteId`,
     async ({ request, params }) => {
-      const authHeader = request.headers.get('Authorization');
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-      }
+      const authError = requireAuth(request);
+      if (authError) return authError;
       const { teamPath, noteId } = params;
       if (teamPath !== 'my-team') {
         return HttpResponse.json({ error: 'Team not found' }, { status: 404 });
@@ -375,10 +360,8 @@ export const handlers = [
   http.delete(
     `${API_BASE_URL}/teams/:teamPath/notes/:noteId`,
     ({ request, params }) => {
-      const authHeader = request.headers.get('Authorization');
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        return HttpResponse.json({ error: 'Unauthorized' }, { status: 401 });
-      }
+      const authError = requireAuth(request);
+      if (authError) return authError;
       const { teamPath, noteId } = params;
       if (teamPath !== 'my-team') {
         return HttpResponse.json({ error: 'Team not found' }, { status: 404 });
