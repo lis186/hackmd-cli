@@ -1,0 +1,39 @@
+{
+  "name": "hackmd-cli",
+  "version": "0.1.0",
+  "description": "A CLI tool for interacting with HackMD API",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "hackmd": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "hackmd",
+    "cli",
+    "markdown",
+    "notes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "msw": "^2.7.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "ofetch": "^1.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
