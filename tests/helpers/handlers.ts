@@ -363,8 +363,8 @@ export const handlers = [
       const body = (await request.json()) as Record<string, unknown>;
       const updatedNote = {
         ...mockTeamNotes[0],
-        ...body,
         content: '# Team Note\n\nThis is team note content.',
+        ...body,
         lastChangedAt: Date.now(),
       };
       return HttpResponse.json(updatedNote);
