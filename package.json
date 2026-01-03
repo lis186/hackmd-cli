@@ -18,10 +18,25 @@
     "hackmd",
     "cli",
     "markdown",
-    "notes"
+    "notes",
+    "api",
+    "codimd"
   ],
-  "author": "",
+  "author": "Justin Lee",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lis186/hackmd-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lis186/hackmd-cli/issues"
+  },
+  "homepage": "https://github.com/lis186/hackmd-cli#readme",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "devDependencies": {
     "@types/node": "^22.10.2",
     "msw": "^2.7.0",
