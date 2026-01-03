@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import 'dotenv/config';
 import { program } from 'commander';
-import { createApiClient } from './services/api.js';
+import { HackMDApiClient } from './services/api.js';
 
 const token = process.env.HACKMD_TOKEN;
 
@@ -10,7 +10,7 @@ if (!token) {
   process.exit(1);
 }
 
-const client = createApiClient(token);
+const client = new HackMDApiClient(token);
 
 // Helper: wrap async handlers with error handling
 function withErrorHandler<T extends unknown[]>(

@@ -34,6 +34,15 @@ export class HackMDApiClient {
     return response;
   }
 
+  // Helper: prepare note body for create operations
+  private prepareNoteBody(options: CreateNoteOptions | string) {
+    const isMarkdown = typeof options === 'string';
+    return {
+      body: isMarkdown ? options : JSON.stringify(options),
+      contentType: isMarkdown ? 'text/markdown' : 'application/json',
+    };
+  }
+
   // User endpoints
   async getMe(): Promise<User> {
     return this.request<User>('/me');
@@ -50,17 +59,11 @@ export class HackMDApiClient {
   }
 
   async createNote(options: CreateNoteOptions | string): Promise<Note> {
-    const body =
-      typeof options === 'string' ? options : JSON.stringify(options);
-    const contentType =
-      typeof options === 'string' ? 'text/markdown' : 'application/json';
-
+    const { body, contentType } = this.prepareNoteBody(options);
     return this.request<Note>('/notes', {
       method: 'POST',
       body,
-      headers: {
-        'Content-Type': contentType,
-      },
+      headers: { 'Content-Type': contentType },
     });
   }
 
@@ -95,17 +98,11 @@ export class HackMDApiClient {
     teamPath: string,
     options: CreateNoteOptions | string
   ): Promise<Note> {
-    const body =
-      typeof options === 'string' ? options : JSON.stringify(options);
-    const contentType =
-      typeof options === 'string' ? 'text/markdown' : 'application/json';
-
+    const { body, contentType } = this.prepareNoteBody(options);
     return this.request<Note>(`/teams/${teamPath}/notes`, {
       method: 'POST',
       body,
-      headers: {
-        'Content-Type': contentType,
-      },
+      headers: { 'Content-Type': contentType },
     });
   }
 
@@ -129,8 +126,4 @@ export class HackMDApiClient {
       method: 'DELETE',
     });
   }
-}
-
-export function createApiClient(token: string): HackMDApiClient {
-  return new HackMDApiClient(token);
 }
